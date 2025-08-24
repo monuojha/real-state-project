@@ -1,0 +1,217 @@
+Real Estate Project - README
+Project Overview
+A full-stack real estate platform with property listings, agent management, blog system, and contact features.
+
+Backend Setup Guide
+Prerequisites
+Node.js (v14 or higher)
+
+MongoDB (local or Atlas cloud)
+
+npm or yarn
+
+Installation & Setup
+Navigate to Backend Directory
+
+bash
+cd Backend
+Install Dependencies
+
+bash
+npm install
+Environment Configuration
+Create a .env file in the root directory with:
+
+env
+MONGO_URL=mongodb://localhost:27017/real_estate
+PORT=8000
+JWT_SECRET=your_jwt_secret_here
+Fix MongoDB Connection Issue
+The current error shows the connection string is missing the proper scheme. Update your .env file to include mongodb:// prefix:
+
+env
+MONGO_URL=mongodb://localhost:27017/real_estate
+Start the Backend Server
+
+bash
+npm run dev
+API Endpoints
+Authentication
+POST /api/v1/auth/register - User registration
+
+POST /api/v1/auth/login - User login
+
+Properties
+GET /api/v1/property - Get all properties
+
+POST /api/v1/property - Create new property
+
+GET /api/v1/property/:id - Get property by ID
+
+PUT /api/v1/property/:id - Update property
+
+DELETE /api/v1/property/:id - Delete property
+
+Agents
+GET /api/v1/agent - Get all agents
+
+POST /api/v1/agent - Create new agent
+
+Blogs
+GET /api/v1/blog - Get all blogs
+
+POST /api/v1/blog - Create new blog
+
+Projects
+GET /api/v1/project - Get all projects
+
+POST /api/v1/project - Create new project
+
+Contact & Enquiries
+POST /api/v1/contact - Submit contact form
+
+POST /api/v1/enquiry - Submit property enquiry
+
+Frontend Setup Guide
+Prerequisites
+Node.js (v14 or higher)
+
+npm or yarn
+
+Installation & Setup
+Navigate to Frontend Directory
+
+bash
+cd Frontend
+Install Dependencies
+
+bash
+npm install
+Environment Configuration
+Create a .env file in the root directory with:
+
+env
+VITE_API_BASE_URL=http://localhost:8000/api/v1
+Start the Development Server
+
+bash
+npm run dev
+Access the Application
+Open your browser and navigate to: http://localhost:5173/
+
+Fixing the Browserlist Warning
+Run this command in the Frontend directory:
+
+bash
+npx update-browserslist-db@latest
+Fixing Public Assets Import Issue
+Move any assets you're trying to import from JavaScript out of the public directory and into the src/assets folder, then import them properly.
+
+Database Setup
+Local MongoDB
+Install MongoDB locally
+
+Start MongoDB service
+
+Create database named real_estate
+
+MongoDB Atlas (Cloud)
+Create account at https://www.mongodb.com/atlas
+
+Create a cluster
+
+Get connection string
+
+Update .env file:
+
+env
+MONGO_URL=mongodb+srv://username:password@cluster0.xxxxx.mongodb.net/real_estate
+Troubleshooting
+Common Backend Issues
+MongoDB Connection Error
+
+Ensure MongoDB is running
+
+Check connection string has mongodb:// prefix
+
+Verify database name is specified
+
+Port Already in Use
+
+Change PORT in .env file
+
+Kill process using port: npx kill-port 8000
+
+Environment Variables Not Loading
+
+Ensure .env file is in root directory
+
+Restart server after changing .env
+
+Common Frontend Issues
+Assets Import Error
+
+Move assets from public/ to src/assets/
+
+Use proper import statements
+
+API Connection Failed
+
+Check backend server is running
+
+Verify API URL in frontend .env
+
+Dependency Issues
+
+Delete node_modules and package-lock.json
+
+Run npm install again
+
+Project Structure
+Backend
+text
+Backend/
+├── src/
+│   ├── controllers/
+│   ├── models/
+│   ├── routes/
+│   ├── middleware/
+│   └── server.js
+├── .env
+├── package.json
+└── README.md
+Frontend
+text
+Frontend/
+├── src/
+│   ├── components/
+│   ├── pages/
+│   ├── assets/
+│   ├── services/
+│   └── main.js
+├── public/
+├── package.json
+└── README.md
+Development Scripts
+Backend
+npm run dev - Start development server with nodemon
+
+npm start - Start production server
+
+npm audit fix - Fix security vulnerabilities
+
+Frontend
+npm run dev - Start Vite development server
+
+npm run build - Build for production
+
+npm run preview - Preview production build
+
+Additional Notes
+Ensure both backend and frontend are running simultaneously for full functionality
+
+Backend runs on port 8000 by default
+
+Frontend runs on port 5173 by default
+
+API calls from frontend should use relative paths or the environment variable
